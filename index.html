@@ -208,6 +208,11 @@ textarea.field{min-height:120px;resize:vertical}
         .md-info { color: var(--text-light); }
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media (max-width:380px){.fazer{grid-template-columns:1fr}.acoes{flex-direction:column}}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn{flex:1;min-width:150px}
+.servicos .row{align-items:flex-start}
+.servicos .row + .row{border-top:1px solid var(--line)}
+.servicos .av{margin-top:2px}
 </style>
 </head>
 <body>
@@ -233,6 +238,50 @@ textarea.field{min-height:120px;resize:vertical}
       <img src="img/Ady.jpg" alt="Foto de perfil de Adilson C. Rafael" width="72" height="72">
       <div class="main"><h1 style="margin:0;font-size:24px">Adilson C. Rafael</h1><span class="s" style="font-size:16px">Desenvolvedor de Software</span></div>
       <button class="btn sm pc-btn" type="button" data-go="contacto">Contacto</button>
+    </div>
+
+    <div>
+      <p class="lead">Soluções digitais e conhecimento para o seu sucesso.</p>
+      <div class="cta" style="margin-top:14px">
+        <a class="btn dark" href="https://wa.me/244921325366" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <button class="btn" type="button" data-go="contacto">Enviar mensagem</button>
+      </div>
+    </div>
+
+    <div>
+      <h2>TI · Tecnologia ao seu alcance</h2>
+      <div class="card servicos">
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div class="main"><span class="t t17">Bot de WhatsApp</span><span class="s">Automação e atendimento inteligente 24h</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span><div class="main"><span class="t t17">Criação de sites e landing pages</span><span class="s">Sites modernos e de alta conversão</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div class="main"><span class="t t17">Criação de aplicativos</span><span class="s">Apps Android e soluções móveis</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></span><div class="main"><span class="t t17">Sistemas de gestão</span><span class="s">Organize e automatize o seu negócio</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><div class="main"><span class="t t17">Organização de WhatsApp Business</span><span class="s">Perfil profissional e mais resultados</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="main"><span class="t t17">Serviços de freelancer</span><span class="s">Suporte técnico e desenvolvimento sob demanda</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg></span><div class="main"><span class="t t17">Automação e projetos digitais</span><span class="s">Transforme ideias em soluções</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div class="main"><span class="t t17">Edição de vídeo e conteúdo digital</span><span class="s">Conteúdo de qualidade para a sua marca</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Educação · Aprender, aplicar e evoluir</h2>
+      <div class="card servicos">
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span><div class="main"><span class="t t17">Professor auxiliar</span><span class="s">Apoio escolar e reforço académico</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01"/></svg></span><div class="main"><span class="t t17">Matemática, Física e Química</span><span class="s">Conhecimento sólido, de forma prática</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg></span><div class="main"><span class="t t17">I e II Ciclo do Ensino Secundário</span><span class="s">Preparação completa para o seu futuro</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><div class="main"><span class="t t17">Anteprojeto de conclusão de curso</span><span class="s">Projetos académicos bem estruturados</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><div class="main"><span class="t t17">Monografia</span><span class="s">Pesquisa e escrita com qualidade</span></div></div>
+        <div class="row"><span class="av"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="2"/><path d="M12 15v5M8 20h8"/></svg></span><div class="main"><span class="t t17">Apresentação para defesa de monografia</span><span class="s">Apresentações profissionais e impactantes</span></div></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Projetos e parcerias</h2>
+      <div class="card"><a class="row" href="https://github.com/getnativelayout" target="_blank" rel="noopener">
+        <span class="av"><svg class="i sm brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>
+        <span class="main"><span class="t t17">getnativeLayout</span><span class="s">A minha organização</span></span>
+        <svg class="i sm go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+      </a></div>
+      <div class="grid"><figure class="tile"><img src="img/m-saldoexpress.jpg" alt="SaldoExpress" loading="lazy" width="256" height="256"><figcaption>Saldo&shy;Express</figcaption></figure><figure class="tile"><img src="img/m-gv.jpg" alt="Games Virtual" loading="lazy" width="256" height="256"><figcaption>Games Virtual</figcaption></figure><figure class="tile"><img src="img/m-sire.jpg" alt="SIRE" loading="lazy" width="256" height="256"><figcaption>SIRE</figcaption></figure><figure class="tile"><img src="img/m-p2p.jpg" alt="RondaP2P" loading="lazy" width="256" height="256"><figcaption>Ronda&shy;P2P</figcaption></figure><figure class="tile"><img src="img/m-apk.jpg" alt="APK Builder" loading="lazy" width="256" height="256"><figcaption>APK Builder</figcaption></figure><figure class="tile"><img src="img/m-rf.jpg" alt="RF" loading="lazy" width="256" height="256"><figcaption>RF</figcaption></figure><figure class="tile"><img src="img/m-tcc.jpg" alt="TCC" loading="lazy" width="256" height="256"><figcaption>TCC</figcaption></figure><figure class="tile"><img src="img/m-pt.jpg" alt="PortugolTipado" loading="lazy" width="256" height="256"><figcaption>Portugol&shy;Tipado</figcaption></figure><figure class="tile"><img src="img/m-chorty.jpg" alt="Chorty" loading="lazy" width="256" height="256"><figcaption>Chorty</figcaption></figure><figure class="tile"><img src="img/m-typec.jpg" alt="TypeC" loading="lazy" width="256" height="256"><figcaption>TypeC</figcaption></figure><figure class="tile"><img src="img/m-xlang.jpg" alt="XLang" loading="lazy" width="256" height="256"><figcaption>XLang</figcaption></figure><figure class="tile"><img src="img/m-nlpad.jpg" alt="NLPad" loading="lazy" width="256" height="256"><figcaption>NLPad</figcaption></figure><figure class="tile"><img src="img/m-htmlx.jpg" alt="HTMLxEditor" loading="lazy" width="256" height="256"><figcaption>HTMLx&shy;Editor</figcaption></figure><figure class="tile"><img src="img/m-marcpdf.jpg" alt="MarcPDF" loading="lazy" width="256" height="256"><figcaption>MarcPDF</figcaption></figure><figure class="tile"><img src="img/m-botql.jpg" alt="BotQL" loading="lazy" width="256" height="256"><figcaption>BotQL</figcaption></figure><figure class="tile"><img src="img/m-ecosys.jpg" alt="EcoSys" loading="lazy" width="256" height="256"><figcaption>EcoSys</figcaption></figure><figure class="tile"><img src="img/m-adilab.jpg" alt="AdiLab" loading="lazy" width="256" height="256"><figcaption>AdiLab</figcaption></figure></div>
     </div>
 
     <div>
@@ -264,16 +313,6 @@ textarea.field{min-height:120px;resize:vertical}
     <div>
       <h2>Capturas</h2>
       <div class="shots"><figure class="shot"><img src="img/sx-5.jpg" alt="Entrada com PIN" loading="lazy" width="540" height="1090"><figcaption>Entrada com PIN</figcaption></figure><figure class="shot"><img src="img/sx-1.jpg" alt="Saldo e atalhos" loading="lazy" width="540" height="1090"><figcaption>Saldo e atalhos</figcaption></figure><figure class="shot"><img src="img/sx-6.jpg" alt="Menu de carregamentos" loading="lazy" width="540" height="1090"><figcaption>Menu de carregamentos</figcaption></figure><figure class="shot"><img src="img/sx-7.jpg" alt="Planos de voz" loading="lazy" width="540" height="1090"><figcaption>Planos de voz</figcaption></figure><figure class="shot"><img src="img/sx-8.jpg" alt="Número do cliente" loading="lazy" width="540" height="1090"><figcaption>Número do cliente</figcaption></figure><figure class="shot"><img src="img/sx-3.jpg" alt="Confirmação antes de enviar" loading="lazy" width="540" height="1090"><figcaption>Confirmação antes de enviar</figcaption></figure><figure class="shot"><img src="img/sx-2.jpg" alt="Vendas do dia" loading="lazy" width="540" height="1090"><figcaption>Vendas do dia</figcaption></figure><figure class="shot"><img src="img/sx-4.jpg" alt="Relatório em PDF" loading="lazy" width="540" height="1090"><figcaption>Relatório em PDF</figcaption></figure></div>
-    </div>
-
-    <div>
-      <h2>Projetos e parcerias</h2>
-      <div class="card"><a class="row" href="https://github.com/getnativelayout" target="_blank" rel="noopener">
-        <span class="av"><svg class="i sm brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.15 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.62.24 2.85.12 3.15.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>
-        <span class="main"><span class="t t17">getnativeLayout</span><span class="s">A minha organização</span></span>
-        <svg class="i sm go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-      </a></div>
-      <div class="grid"><figure class="tile"><img src="img/m-saldoexpress.jpg" alt="SaldoExpress" loading="lazy" width="256" height="256"><figcaption>Saldo&shy;Express</figcaption></figure><figure class="tile"><img src="img/m-gv.jpg" alt="Games Virtual" loading="lazy" width="256" height="256"><figcaption>Games Virtual</figcaption></figure><figure class="tile"><img src="img/m-sire.jpg" alt="SIRE" loading="lazy" width="256" height="256"><figcaption>SIRE</figcaption></figure><figure class="tile"><img src="img/m-p2p.jpg" alt="RondaP2P" loading="lazy" width="256" height="256"><figcaption>Ronda&shy;P2P</figcaption></figure><figure class="tile"><img src="img/m-apk.jpg" alt="APK Builder" loading="lazy" width="256" height="256"><figcaption>APK Builder</figcaption></figure><figure class="tile"><img src="img/m-rf.jpg" alt="RF" loading="lazy" width="256" height="256"><figcaption>RF</figcaption></figure><figure class="tile"><img src="img/m-tcc.jpg" alt="TCC" loading="lazy" width="256" height="256"><figcaption>TCC</figcaption></figure><figure class="tile"><img src="img/m-pt.jpg" alt="PortugolTipado" loading="lazy" width="256" height="256"><figcaption>Portugol&shy;Tipado</figcaption></figure><figure class="tile"><img src="img/m-chorty.jpg" alt="Chorty" loading="lazy" width="256" height="256"><figcaption>Chorty</figcaption></figure><figure class="tile"><img src="img/m-typec.jpg" alt="TypeC" loading="lazy" width="256" height="256"><figcaption>TypeC</figcaption></figure><figure class="tile"><img src="img/m-xlang.jpg" alt="XLang" loading="lazy" width="256" height="256"><figcaption>XLang</figcaption></figure><figure class="tile"><img src="img/m-nlpad.jpg" alt="NLPad" loading="lazy" width="256" height="256"><figcaption>NLPad</figcaption></figure><figure class="tile"><img src="img/m-htmlx.jpg" alt="HTMLxEditor" loading="lazy" width="256" height="256"><figcaption>HTMLx&shy;Editor</figcaption></figure><figure class="tile"><img src="img/m-marcpdf.jpg" alt="MarcPDF" loading="lazy" width="256" height="256"><figcaption>MarcPDF</figcaption></figure><figure class="tile"><img src="img/m-botql.jpg" alt="BotQL" loading="lazy" width="256" height="256"><figcaption>BotQL</figcaption></figure><figure class="tile"><img src="img/m-ecosys.jpg" alt="EcoSys" loading="lazy" width="256" height="256"><figcaption>EcoSys</figcaption></figure><figure class="tile"><img src="img/m-adilab.jpg" alt="AdiLab" loading="lazy" width="256" height="256"><figcaption>AdiLab</figcaption></figure></div>
     </div>
   </section>
 
