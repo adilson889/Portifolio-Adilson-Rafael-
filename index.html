@@ -333,6 +333,26 @@ textarea.field{min-height:120px;resize:vertical}
       <h2>Capturas</h2>
       <div class="shots"><figure class="shot"><img src="img/sx-5.jpg" alt="Entrada com PIN" loading="lazy" width="540" height="1090"><figcaption>Entrada com PIN</figcaption></figure><figure class="shot"><img src="img/sx-1.jpg" alt="Saldo e atalhos" loading="lazy" width="540" height="1090"><figcaption>Saldo e atalhos</figcaption></figure><figure class="shot"><img src="img/sx-6.jpg" alt="Menu de carregamentos" loading="lazy" width="540" height="1090"><figcaption>Menu de carregamentos</figcaption></figure><figure class="shot"><img src="img/sx-7.jpg" alt="Planos de voz" loading="lazy" width="540" height="1090"><figcaption>Planos de voz</figcaption></figure><figure class="shot"><img src="img/sx-8.jpg" alt="Número do cliente" loading="lazy" width="540" height="1090"><figcaption>Número do cliente</figcaption></figure><figure class="shot"><img src="img/sx-3.jpg" alt="Confirmação antes de enviar" loading="lazy" width="540" height="1090"><figcaption>Confirmação antes de enviar</figcaption></figure><figure class="shot"><img src="img/sx-2.jpg" alt="Vendas do dia" loading="lazy" width="540" height="1090"><figcaption>Vendas do dia</figcaption></figure><figure class="shot"><img src="img/sx-4.jpg" alt="Relatório em PDF" loading="lazy" width="540" height="1090"><figcaption>Relatório em PDF</figcaption></figure></div>
     </div>
+
+    <div>
+      <h2>Também em destaque</h2>
+      <div class="card feat">
+        <div class="feat-top">
+          <img class="logo" src="img/m-scannerpdf.jpg" alt="ScannerPDF" width="52" height="52">
+          <div class="main"><span class="t">ScannerPDF</span><span class="s">Transforma fotos de documentos em PDF, direto no telemóvel.</span></div>
+        </div>
+        <div class="acoes">
+          <a class="btn dark" href="https://github.com/adilson889/ScannerPDF/releases/latest/download/scannerpdf.apk" download><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>Baixar</a>
+          <button class="btn" type="button" data-go="projetos">Ver projeto</button>
+        </div>
+        <div class="count" id="contador2" hidden><strong id="num2" aria-live="polite">0</strong><span id="leg2">downloads</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h2>Capturas do ScannerPDF</h2>
+      <div class="shots"><figure class="shot"><img src="img/sp-1.jpg" alt="Ecrã inicial" loading="lazy" width="540" height="1090"><figcaption>Ecrã inicial</figcaption></figure><figure class="shot"><img src="img/sp-2.jpg" alt="Folha escaneada" loading="lazy" width="540" height="1090"><figcaption>Folha escaneada</figcaption></figure><figure class="shot"><img src="img/sp-3.jpg" alt="Texto limpo" loading="lazy" width="540" height="1090"><figcaption>Texto limpo</figcaption></figure></div>
+    </div>
   </section>
 
   <section id="projetos" class="tab" hidden>
@@ -795,6 +815,73 @@ textarea.field{min-height:120px;resize:vertical}
     var box = document.getElementById('contador');
     var num = document.getElementById('num');
     var leg = document.getElementById('leg');
+    if (!box || !num) return;
+
+    function formatar(n) {
+        try { return n.toLocaleString('pt-PT'); } catch (e) { return String(n); }
+    }
+
+    function mostrar(alvo) {
+        box.hidden = false;
+        leg.textContent = alvo === 1 ? 'download' : 'downloads';
+        var reduzido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduzido || alvo < 2) { num.textContent = formatar(alvo); return; }
+        var inicio = null, dur = 900;
+        function passo(t) {
+            if (inicio === null) inicio = t;
+            var p = Math.min(1, (t - inicio) / dur);
+            var f = 1 - Math.pow(1 - p, 3);
+            num.textContent = formatar(Math.round(alvo * f));
+            if (p < 1) requestAnimationFrame(passo);
+        }
+        requestAnimationFrame(passo);
+    }
+
+    function lerCache(ignorarValidade) {
+        try {
+            var c = JSON.parse(localStorage.getItem(CHAVE));
+            if (c && typeof c.n === 'number' && (ignorarValidade || Date.now() - c.t < VALIDADE)) return c.n;
+        } catch (e) {}
+        return null;
+    }
+
+    function somar(lista) {
+        var total = 0;
+        lista.forEach(function (r) {
+            if (r.draft) return;
+            (r.assets || []).forEach(function (a) {
+                if (/\.apk$/i.test(a.name)) total += a.download_count || 0;
+            });
+        });
+        return total;
+    }
+
+    var emCache = lerCache(false);
+    if (emCache !== null) { mostrar(emCache); return; }
+
+    fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+    }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+    }).then(function (lista) {
+        var n = somar(lista);
+        try { localStorage.setItem(CHAVE, JSON.stringify({ n: n, t: Date.now() })); } catch (e) {}
+        mostrar(n);
+    }).catch(function () {
+        var antigo = lerCache(true);
+        if (antigo !== null) mostrar(antigo);
+    });
+})();
+</script>
+<script>
+(function () {
+    var REPO = 'adilson889/ScannerPDF';
+    var CHAVE = 'sp_downloads';
+    var VALIDADE = 10 * 60 * 1000;
+    var box = document.getElementById('contador2');
+    var num = document.getElementById('num2');
+    var leg = document.getElementById('leg2');
     if (!box || !num) return;
 
     function formatar(n) {
