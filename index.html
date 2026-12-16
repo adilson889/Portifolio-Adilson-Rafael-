@@ -83,6 +83,9 @@ figcaption{font-size:12px;color:var(--muted);line-height:1.25}
 .proj-b p{margin:0;color:var(--muted);font-size:16px}
 .links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .dlc{display:inline-flex;align-items:baseline;gap:6px;color:var(--muted);font-size:15px;margin:0 auto}
+.feat,.proj{position:relative}
+.sz{position:absolute;top:12px;right:14px;z-index:1;font-weight:700;font-size:14px;line-height:1;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.proj-h .main,.feat-top .main{padding-right:78px}
 .dlc strong{font-size:22px;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .fig{margin:0}
 .fig img{display:block;width:100%;max-width:340px;height:auto;border-radius:16px;border:1px solid var(--line)}
@@ -273,6 +276,7 @@ textarea.field{min-height:120px;resize:vertical}
     <div>
       <h2>Em destaque</h2>
       <div class="card feat">
+        <span class="sz" data-sz="sp" hidden></span>
         <div class="feat-top">
           <img class="logo" src="img/m-scannerpdf.jpg" alt="ScannerPDF" width="52" height="52">
           <div class="main"><span class="t">ScannerPDF</span><span class="s">Transforma fotos de documentos em PDF, direto no telemóvel.</span></div>
@@ -293,6 +297,7 @@ textarea.field{min-height:120px;resize:vertical}
     <div>
       <h2>Também em destaque</h2>
       <div class="card feat">
+        <span class="sz" data-sz="sx" hidden></span>
         <div class="feat-top">
           <img class="logo" src="img/m-saldoexpress.jpg" alt="SaldoExpress" width="52" height="52">
           <div class="main"><span class="t">SaldoExpress</span><span class="s">App Android para vendedores de saldo. Menos cliques, mais vendas.</span></div>
@@ -364,6 +369,7 @@ textarea.field{min-height:120px;resize:vertical}
   <section id="projetos" class="tab" hidden>
     <h1>Projetos</h1>
     <div class="card proj">
+      <span class="sz" data-sz="sx" hidden></span>
       <div class="proj-h"><img src="img/SaldoExpress.jpg" alt="SaldoExpress" width="88" height="88" loading="lazy"><div class="main"><h3>SaldoExpress</h3><span class="s">App Android</span></div></div>
       <div class="proj-b">
         <p>App Android para vendedores de saldo. Automatiza os menus USSD da operadora (Voucher, Variável, Voz e Dados), regista as vendas e gera relatórios em PDF. O uso é gratuito para agentes com ID verificado.</p>
@@ -375,6 +381,7 @@ textarea.field{min-height:120px;resize:vertical}
       </div>
     </div>
     <div class="card proj">
+      <span class="sz" data-sz="sp" hidden></span>
       <div class="proj-h"><img src="img/ScannerPDF.jpg" alt="ScannerPDF" width="88" height="88" loading="lazy"><div class="main"><h3>ScannerPDF</h3><span class="s">App Android</span></div></div>
       <div class="proj-b">
         <p>Transforma fotos de documentos em PDF: deteta a folha, endireita e limpa a imagem com um motor nativo em C++ e junta as páginas num só PDF pronto a partilhar. Funciona em Cor, Cinzento e Preto e Branco.</p>
@@ -386,6 +393,7 @@ textarea.field{min-height:120px;resize:vertical}
       </div>
     </div>
     <div class="card proj">
+      <span class="sz" data-sz="gv" hidden></span>
       <div class="proj-h"><img src="img/GV.jpg" alt="Games Virtual" width="88" height="88" loading="lazy"><div class="main"><h3>Games Virtual (GV)</h3><span class="s">App Android</span></div></div>
       <div class="proj-b">
         <p>Jogo de damas para Android, com bots, ranking, desafios entre jogadores, torneios e feed. Em desenvolvimento.</p>
@@ -397,6 +405,7 @@ textarea.field{min-height:120px;resize:vertical}
       </div>
     </div>
     <div class="card proj">
+      <span class="sz" data-sz="si" hidden></span>
       <div class="proj-h"><img src="img/SIRE.jpg" alt="SIRE" width="88" height="88" loading="lazy"><div class="main"><h3>SIRE</h3><span class="s">App Android</span></div></div>
       <div class="proj-b">
         <p>Sistema de Gestão Financeira Pessoal e coletivo. Aplicativo Android para gestão financeira, para negócios, empresas ou qualquer estabelecimento comercial.</p>
@@ -1067,6 +1076,71 @@ textarea.field{min-height:120px;resize:vertical}
             mostrar(it.id, n);
         }).catch(function () {
             var antigo = lerCache(it.chave, true);
+            if (antigo !== null) mostrar(it.id, antigo);
+        });
+    });
+})();
+</script>
+<script>
+(function () {
+    var ITENS = [
+        { repo: 'getnativelayout/SaldoExpress', id: 'sx' },
+        { repo: 'adilson889/ScannerPDF', id: 'sp' },
+        { repo: 'adilson889/SIRE', id: 'si' },
+        { repo: 'adilson889/GV', id: 'gv' }
+    ];
+    var VALIDADE = 10 * 60 * 1000;
+
+    function formatar(bytes) {
+        var v = bytes / 1048576, u = ' MB';
+        if (v < 1) { v = bytes / 1024; u = ' KB'; }
+        var t = (u === ' KB' || v >= 10) ? Math.round(v) : Math.round(v * 10) / 10;
+        try { t = t.toLocaleString('pt-PT'); } catch (e) { t = String(t); }
+        return t + u;
+    }
+
+    function mostrar(id, bytes) {
+        document.querySelectorAll('[data-sz="' + id + '"]').forEach(function (e) {
+            e.textContent = formatar(bytes);
+            e.hidden = false;
+        });
+    }
+
+    function lerCache(chave, ignorarValidade) {
+        try {
+            var c = JSON.parse(localStorage.getItem(chave));
+            if (c && typeof c.b === 'number' && (ignorarValidade || Date.now() - c.t < VALIDADE)) return c.b;
+        } catch (e) {}
+        return null;
+    }
+
+    function tamanho(lista) {
+        for (var i = 0; i < lista.length; i++) {
+            if (lista[i].draft) continue;
+            var as = lista[i].assets || [];
+            for (var j = 0; j < as.length; j++) {
+                if (/\.apk$/i.test(as[j].name) && as[j].size) return as[j].size;
+            }
+        }
+        return null;
+    }
+
+    ITENS.forEach(function (it) {
+        var chave = it.id + '_tamanho';
+        var emCache = lerCache(chave, false);
+        if (emCache !== null) { mostrar(it.id, emCache); return; }
+        fetch('https://api.github.com/repos/' + it.repo + '/releases?per_page=30', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+        }).then(function (r) {
+            if (!r.ok) throw new Error('http ' + r.status);
+            return r.json();
+        }).then(function (lista) {
+            var b = tamanho(lista);
+            if (b === null) return;
+            try { localStorage.setItem(chave, JSON.stringify({ b: b, t: Date.now() })); } catch (e) {}
+            mostrar(it.id, b);
+        }).catch(function () {
+            var antigo = lerCache(chave, true);
             if (antigo !== null) mostrar(it.id, antigo);
         });
     });
